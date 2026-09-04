@@ -1,0 +1,13 @@
+# Build output
+_site/
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Deno
+deno.lock
+.vendor/
+
+# NoBS
+.nobs

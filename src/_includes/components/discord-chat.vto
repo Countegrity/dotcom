@@ -1,0 +1,44 @@
+<!-- ----------------------------------------------------------------------
+  Discord-style chat component. Two modes, both driven by
+  /js/discord-demo.js (the timeline engine) and styled by /css/discord.css
+  (both linked below); the frame markup lives in the dc-frame partial.
+
+  1. Hero demo (default): one long sequence that plays out every feature in
+     a single narrative flow, with a replay button and a caption.
+
+  2. Mini variant: pass { mini: true, scene: <id> } plus an optional topic
+     to render a single scene with no chrome, sized down via
+     .discord-demo--mini. The landing feature rows use one per feature.
+
+  Scenes are defined in discord-demo.js under SCENES, keyed by the
+  data-scene-frame ids below. The hero frame plays the first time it
+  scrolls into view. Mini demos rest in their finished state instead and
+  animate from the start when the row's "See it in action" button is
+  pressed. prefers-reduced-motion renders every finished state instantly.
+------------------------------------------------------------------------ -->
+
+<section class="discord-demo{{ if it.mini == true }} discord-demo--mini{{ /if }}" aria-label="{{ it.label || "Countegrity demo: counting integrity in action" }}">
+  <link rel="stylesheet" href="/css/discord.css">
+  {{ if it.mini != true }}
+  <div class="discord-demo-toolbar">
+    <button class="discord-demo-replay" type="button" data-replay
+      aria-label="Replay the demo" title="Replay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <polyline points="1 4 1 10 7 10"/>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+      </svg>
+      Replay
+    </button>
+  </div>
+  {{ /if }}
+
+  {{ include "../partials/dc-frame.vto" { sceneId: it.mini == true ? it.scene : "hero", active: true, topic: it.topic } }}
+
+  {{ if it.mini != true }}
+  <p class="discord-demo-caption" data-caption></p>
+  {{ /if }}
+
+  <script type="module" src="/js/discord-demo.js"></script>
+</section>

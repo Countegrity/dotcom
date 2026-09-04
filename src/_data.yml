@@ -1,0 +1,10 @@
+lang: en
+siteName: Countegrity
+slogan: Count on open source
+description: Countegrity keeps Discord counting channels honest. The open-source core is free; the Enterprise platform is built for teams counting at scale.
+siteUrl: https://countegrity.com
+org: https://github.com/countegrity
+ceRepo: https://github.com/countegrity/countegrity
+siteRepo: https://github.com/countegrity/dotcom
+license: MIT
+salesUrl: https://twitch.tv/jrstan_

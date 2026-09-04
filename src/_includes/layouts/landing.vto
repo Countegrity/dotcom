@@ -1,0 +1,114 @@
+---
+bodyClass: landing
+layout: layouts/base.vto
+---
+
+{{ include "../partials/header.vto" }}
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>{{ it.hero.title }}</h1>
+      <p class="hero-sub">{{ it.hero.subtitle }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ it.hero.primary.href || it.salesUrl }}">{{ it.hero.primary.label }}</a>
+        <a class="btn" href="{{ it.hero.secondary.href }}">{{ it.hero.secondary.label }}</a>
+      </div>
+      <p class="hero-note">{{ it.hero.note }}</p>
+    </div>
+
+    <div class="hero-demo">
+      {{ include "../components/discord-chat.vto" }}
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Communities using Countegrity">
+    <div class="container">
+      <p class="logos-label">{{ it.logos.label }}</p>
+      <div class="logos-row">
+        <a class="logo-item" href="https://www.reddit.com/user/KeaganExtremeGaming/" target="_blank" rel="noopener">
+          <img src="/keaganextremegaming-logo.svg" inline width="698" height="100" alt="KeaganExtremeGaming">
+        </a>
+        <a class="logo-item" href="https://jrstan.com" target="_blank" rel="noopener">
+          <img src="/jrstan-logo.svg" inline width="525" height="210" alt="jrstan">
+        </a>
+        <a class="logo-item" href="https://funnybinds.com" target="_blank" rel="noopener">
+          <img src="/funnybinds-logo.svg" inline width="508" height="100" alt="FunnyBinds">
+        </a>
+        <a class="logo-item logo-item--tall" href="https://www.youtube.com/watch?v=1DTwLqR071M" target="_blank" rel="noopener">
+          <img src="/great-white-north-logo.svg" inline width="355.5" height="247.3" alt="Great White North">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <header class="features-header">
+        <h2>{{ it.features.title }}</h2>
+      </header>
+      <div class="feature-overview">
+        {{ for feature of it.features.items }}
+          <article class="feature-row">
+            <div class="feature-row-copy">
+              <div class="feature-row-head">
+                <div class="feature-row-icon" aria-hidden="true">
+                  {{ include "../partials/icon.vto" { icon: feature.icon } }}
+                </div>
+                <h3>{{ feature.title }}</h3>
+              </div>
+              <p class="feature-row-hook">{{ feature.hook }}</p>
+              <p class="feature-row-actions">
+                <button class="feature-row-play" type="button"
+                  data-play="{{ feature.scene }}"
+                  aria-label="Play the {{ feature.title }} demo">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  See it in action
+                </button>
+              </p>
+            </div>
+            <div class="feature-row-demo">
+              {{ include "../components/discord-chat.vto" { mini: true, scene: feature.scene, topic: feature.topic, label: feature.title + " demo" } }}
+            </div>
+          </article>
+        {{ /for }}
+      </div>
+      <div class="feature-grid">
+        {{ for feature of it.features.cards }}
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              {{ include "../partials/icon.vto" { icon: feature.icon } }}
+            </span>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.text }}</p>
+          </article>
+        {{ /for }}
+      </div>
+    </div>
+  </section>
+
+  <section class="enterprise" id="enterprise">
+    <div class="container">
+      <h2>{{ it.enterprise.title }}</h2>
+      <p class="enterprise-intro">{{ it.enterprise.intro }}</p>
+      <div class="feature-grid">
+        {{ for feature of it.enterprise.items }}
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              {{ include "../partials/icon.vto" { icon: feature.icon } }}
+            </span>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.text }}</p>
+          </article>
+        {{ /for }}
+      </div>
+      <p class="enterprise-cta">
+        <a class="btn btn-primary" href="{{ it.salesUrl }}">{{ it.enterprise.cta.label }}</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+{{ include "../partials/footer.vto" }}

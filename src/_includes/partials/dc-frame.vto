@@ -1,0 +1,31 @@
+<!-- ----------------------------------------------------------------------
+  Single Discord-style chat frame (header + message list + editor bar), used
+  by discord-chat.vto for both the hero demo and the mini feature demos.
+  Params: sceneId (a key into SCENES in discord-demo.js), active (bool) and
+  optional topic for the header.
+------------------------------------------------------------------------ -->
+
+<div class="dc-frame{{ if it.active == true }} is-active{{ /if }}" data-scene-frame="{{ it.sceneId }}">
+  <header class="dc-header">
+    <svg class="dc-header-icon" width="20" height="20" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>
+    </svg>
+    <span class="dc-header-title">counting</span>
+    <span class="dc-header-divider" aria-hidden="true">/</span>
+    <span class="dc-header-topic">{{ it.topic || "countegrity demo" }}</span>
+    <span class="dc-status"><i class="dc-status-dot" aria-hidden="true"></i>Integrity on</span>
+  </header>
+  <ol class="dc-list" data-list></ol>
+  <div class="dc-editor">
+    <div class="dc-editor-inner">
+      <svg class="dc-editor-plus" width="18" height="18" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/>
+      </svg>
+      <span>Message #counting</span>
+    </div>
+  </div>
+</div>

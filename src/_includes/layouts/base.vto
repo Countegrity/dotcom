@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ it.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      // Bootstrap the theme before the stylesheet loads. "theme" is absent
+      // until the user picks a mode, so the OS setting is the default; the
+      // resolved scheme drives both the [data-theme] tokens and the
+      // color-scheme meta (native UI) so they never disagree.
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var KEY = "theme";
+        var MODES = ["light", "dark", "system"];
+        var mode = "system"; // "light" | "dark" | "system"
+
+        try {
+          var stored = localStorage.getItem(KEY);
+          if (stored === "light" || stored === "dark") mode = stored;
+        } catch (e) {}
+
+        function render() {
+          var scheme = mode === "system"
+            ? (media.matches ? "dark" : "light")
+            : mode;
+          root.dataset.theme = scheme;
+          root.dataset.themeMode = mode;
+          if (meta) {
+            meta.setAttribute("content", mode === "system" ? "light dark" : mode);
+          }
+          var button = document.querySelector("[data-theme-toggle]");
+          if (button) button.setAttribute("aria-label", "Color theme: " + mode);
+        }
+
+        function setMode(value) {
+          mode = value === "light" || value === "dark" ? value : "system";
+          try {
+            if (mode === "system") localStorage.removeItem(KEY);
+            else localStorage.setItem(KEY, mode);
+          } catch (e) {}
+          render();
+        }
+
+        // Cycle the mode; each press commits one choice, so the OS is only
+        // followed again once "system" comes back around.
+        window.cycleTheme = function () {
+          setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+        };
+
+        // Keep following the OS live while no fixed mode is chosen.
+        media.addEventListener("change", function () {
+          if (mode === "system") render();
+        });
+
+        render();
+        document.addEventListener("DOMContentLoaded", render);
+      })();
+    </script>
+    <title>{{ it.title || it.slogan }} - {{ it.siteName }}{{ if it.edition }} ({{ it.edition }}){{ /if }}</title>
+    <meta name="description" content="{{ it.description }}">
+    <link rel="canonical" href="{{ url |> url(true) }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ it.siteName }}">
+    <meta property="og:title" content="{{ it.title || it.slogan }} - {{ it.siteName }}">
+    <meta property="og:description" content="{{ it.description }}">
+    <meta property="og:url" content="{{ url |> url(true) }}">
+    <meta property="og:image" content="{{ "/mark-1024.png" |> url(true) }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+  </head>
+  <body class="{{ it.bodyClass }}">
+    {{ content }}
+  </body>
+</html>

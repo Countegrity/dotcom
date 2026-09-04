@@ -1,0 +1,53 @@
+---
+bodyClass: pricing
+layout: layouts/base.vto
+---
+
+{{ include "../partials/header.vto" }}
+
+<main>
+  <section class="pricing-hero">
+    <div class="container">
+      <h1>{{ it.hero.title }}</h1>
+      <p class="hero-sub">{{ it.hero.subtitle }}</p>
+    </div>
+  </section>
+
+  <section class="plans container">
+    {{ for plan of it.plans }}
+      <article class="plan{{ if plan.ee }} plan-ee{{ /if }}">
+        <h2>{{ plan.name }}</h2>
+        <p class="plan-price">{{ plan.price }}</p>
+        <p class="plan-desc">{{ plan.description }}</p>
+        <p class="plan-cta">
+          <a class="btn{{ if plan.ee }} btn-primary{{ /if }}"
+            href="{{ plan.cta.href || it.salesUrl }}">{{ plan.cta.label }}</a>
+        </p>
+      </article>
+    {{ /for }}
+  </section>
+
+  <section class="comparison container">
+    <h2>Feature comparison</h2>
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Community Edition</th>
+          <th class="col-ee">Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ for row of it.comparison }}
+          <tr>
+            <td>{{ row.feature }}</td>
+            <td>{{ row.ce }}</td>
+            <td class="col-ee">{{ row.ee }}</td>
+          </tr>
+        {{ /for }}
+      </tbody>
+    </table>
+  </section>
+</main>
+
+{{ include "../partials/footer.vto" }}

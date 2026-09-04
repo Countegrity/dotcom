@@ -1,0 +1,113 @@
+---
+bodyClass: docs
+layout: layouts/base.vto
+---
+
+{{ set docs = search.pages("url^=/docs/", "section order=asc url=asc") }}
+{{ set groups = docs |> groupDocs }}
+
+<div class="docs-layout">
+  <input type="checkbox" id="docs-menu" class="docs-menu-toggle" hidden>
+
+  <aside class="docs-sidebar">
+    <div class="docs-sidebar-head">
+      <a class="brand" href="/">{{ include "../partials/logo.vto" }}</a>
+      {{ include "../partials/theme-toggle.vto" }}
+    </div>
+    <p class="docs-edition">{{ it.edition }}</p>
+
+    <label class="docs-search" for="docs-search-input">
+      <input id="docs-search-input" type="search" placeholder="Search docs"
+        autocomplete="off" aria-label="Filter the documentation list">
+    </label>
+
+    <nav class="docs-nav" aria-label="Documentation">
+      {{ for group of groups }}
+        <div class="docs-group">
+          <h3>{{ group.section }}</h3>
+          <ul>
+            {{ for doc of group.pages }}
+              <li>
+                <a href="{{ doc.url }}"{{ if url == doc.url }} aria-current="page"{{ /if }}>
+                  {{ doc.title }}
+                </a>
+              </li>
+            {{ /for }}
+          </ul>
+        </div>
+      {{ /for }}
+    </nav>
+
+    <p class="docs-sidebar-foot">
+      <a href="{{ it.siteRepo }}/edit/main/src{{ page.src.path }}{{ page.src.ext }}">Edit this site</a>
+    </p>
+  </aside>
+
+  <label class="docs-mobile-bar" for="docs-menu">
+    <span>{{ it.siteName }} &middot; {{ it.edition }}</span>
+    <span>Menu</span>
+  </label>
+
+  <main class="docs-main">
+    <div class="docs-edition-banner">
+      <span>
+        You are reading the <strong>{{ it.siteName }} {{ it.edition }}</strong>
+        documentation. Countegrity Enterprise docs are private and available to
+        licensed teams only.
+      </span>
+      <a href="{{ it.salesUrl }}">Talk to sales</a>
+    </div>
+
+    <article class="docs-article">
+      <nav class="docs-crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/docs/">Docs</a>
+      </nav>
+      <h1>{{ it.title }}</h1>
+      {{ content }}
+    </article>
+
+    <footer class="docs-pagination">
+      {{ set prev = search.previousPage(url, "url^=/docs/", "section order=asc url=asc") }}
+      {{ set next = search.nextPage(url, "url^=/docs/", "section order=asc url=asc") }}
+      {{ if prev }}
+        <a class="docs-page-nav" href="{{ prev.url }}" rel="prev">
+          <span class="docs-page-nav-label">Previous</span>
+          <span class="docs-page-nav-title">{{ prev.title }}</span>
+        </a>
+      {{ else }}
+        <span></span>
+      {{ /if }}
+      {{ if next }}
+        <a class="docs-page-nav docs-page-nav-next" href="{{ next.url }}" rel="next">
+          <span class="docs-page-nav-label">Next</span>
+          <span class="docs-page-nav-title">{{ next.title }}</span>
+        </a>
+      {{ /if }}
+    </footer>
+
+    <p class="docs-edit">
+      <a href="{{ it.siteRepo }}/edit/main/src{{ page.src.path }}{{ page.src.ext }}">Edit this page</a>
+    </p>
+  </main>
+</div>
+
+<script>
+  // Filter the sidebar links as the search box is typed into.
+  (function () {
+    var input = document.getElementById("docs-search-input");
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      var groups = document.querySelectorAll(".docs-group");
+      for (var i = 0; i < groups.length; i++) {
+        var links = groups[i].querySelectorAll("a");
+        var any = false;
+        for (var j = 0; j < links.length; j++) {
+          var match = !q || links[j].textContent.toLowerCase().indexOf(q) !== -1;
+          links[j].hidden = !match;
+          any = any || match;
+        }
+        groups[i].hidden = !any;
+      }
+    });
+  })();
+</script>
