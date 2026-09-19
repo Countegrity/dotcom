@@ -8,17 +8,24 @@ order: 3
 
 `[p]count setchannel` enables counting in the channel you are in, or in the
 channel you pass. It first verifies the bot's Message Content intent and
-permissions in the channel, then reads the existing log on enable and derives
-the checkpoint from it.
+permissions in the channel, then reads the whole existing log and derives the
+checkpoint from it.
 
 Enabling is accepted only when the channel is empty, or its whole log replays
 as a clean sequence from 1. Any non-counting message at setup, such as plain
 chatter or missing first counts, refuses the enable and deletes nothing, so
 an accidental enable never wipes a busy channel.
 
-The setup check is bounded: it evaluates the channel's log up to ~1,000,000
-messages (oldest first), so the refusal guarantee above applies within that
-window.
+The check reads every message in the log, oldest first, however long the
+channel is. On a large channel that takes a while: the command posts one reply
+and edits it with the progress ("N messages read"), and the same message
+carries the outcome once the check is done.
+
+The check also takes in what happens while it runs. A count posted meanwhile is
+kept, so the enabled checkpoint sits at the channel's true tip. If a counted
+message was deleted or edited, or a rule-breaking message appeared, the enable
+refuses and asks you to run the command again: the log the check proved is no
+longer the log the channel holds. Nothing is deleted in either case.
 
 One exception: a channel whose log is a clean sequence from 1 except for
 same-author increments (for example, one previously counted under a bot that
@@ -32,8 +39,11 @@ next count on; the enable reply says so explicitly.
 > off; nothing is enabled or deleted in that case. Turn the intent on, restart
 > the bot, and run the command again.
 
-When the enable is refused, the reply lists the offending messages: a breakdown
-by rule plus jump links, capped so the reply fits in one message.
+When the enable is refused, the reply says why. A log that is not a clean
+sequence comes with the offending messages: a breakdown by rule plus jump
+links, capped so the reply fits in one message. An unreadable log, a dropped
+connection during the check, or a log that changed under it asks you to run the
+command again.
 
 ## After enabling
 
