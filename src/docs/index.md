@@ -26,9 +26,9 @@ on every new addition.
   time the channel holds only the clean count sequence.
 - **Repair**: a deleted count below the newest accepted count is a permanent
   hole. The cog posts a notice with a Confirm repair button; every other
-  message is blocked until an admin (checked on the click) confirms,
-  deleting everything after the last intact count so the sequence resumes
-  there.
+  user or webhook message is blocked until an admin (checked on the click)
+  confirms, deleting everything after the last intact count so the sequence
+  resumes there.
 - **Edits**: editing a count below the newest breaks the sequence the same
   way, but reversibly: the notice clears itself once the message reads as
   its count again. Editing the newest count rolls back automatically instead.
@@ -40,7 +40,8 @@ chunk sizes, rate limits, tail draining and notice timers.
 
 In a counting channel, every message must be:
 
-1. from a user, not a bot or webhook,
+1. from a user; bot messages and Discord system messages are ignored, and
+   webhook messages never count and are deleted like any other break,
 2. exactly the previous count plus one; the sequence always starts at 1,
 3. from a different person than the last count; an admin can accept
    same-author increments up to a count with `[p]count allowsame before
@@ -50,9 +51,9 @@ In a counting channel, every message must be:
    strict too: no sign, separators, zero-padding, whitespace or Unicode digit
    lookalikes.
 
-Anything else is deleted on arrival with a short notice naming the author, so
-the break is attributed on the spot. Message text is never repeated; only a
-message that is a plain integer shows that number.
+Any other user or webhook message is deleted on arrival with a short notice
+naming the author, so the break is attributed on the spot. Message text is
+never repeated; only a message that is a plain integer shows that number.
 
 ## Where to go next
 

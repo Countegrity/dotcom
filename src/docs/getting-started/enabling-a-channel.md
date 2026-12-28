@@ -11,10 +11,17 @@ channel you pass. It first verifies the bot's Message Content intent and
 permissions in the channel, then reads the whole existing log and derives the
 checkpoint from it.
 
-Enabling is accepted only when the channel is empty, or its whole log replays
-as a clean sequence from 1. Any non-counting message at setup, such as plain
-chatter or missing first counts, refuses the enable and deletes nothing, so
-an accidental enable never wipes a busy channel.
+Enabling is accepted only when the channel holds no user messages (it is
+empty, or has only bot, webhook or Discord system messages), or its user
+messages replay as a clean sequence from 1. Bot, webhook and Discord system
+messages are ignored by this check. Any non-counting user message at setup,
+such as plain chatter or missing first counts, refuses the enable and deletes
+nothing, so an accidental enable never wipes a busy channel. Same-author
+repeats are not an exception: the enable refuses them too.
+
+The command's own invocation message is ignored by the check, so running it
+in the target channel works. An earlier `count setchannel` command left in
+the channel is not ignored, so delete it before retrying.
 
 The check reads every message in the log, oldest first, however long the
 channel is. On a large channel that takes a while: the command posts one reply
@@ -23,15 +30,9 @@ carries the outcome once the check is done.
 
 The check also takes in what happens while it runs. A count posted meanwhile is
 kept, so the enabled checkpoint sits at the channel's true tip. If a counted
-message was deleted or edited, or a rule-breaking message appeared, the enable
-refuses and asks you to run the command again: the log the check proved is no
-longer the log the channel holds. Nothing is deleted in either case.
-
-One exception: a channel whose log is a clean sequence from 1 except for
-same-author increments (for example, one previously counted under a bot that
-allowed repeats) is enabled anyway. Those increments are kept as-is and the
-author lock is frozen at the current count, so alternation is enforced from the
-next count on; the enable reply says so explicitly.
+message was deleted or edited, or a rule-breaking user message appeared, the
+enable refuses and asks you to run the command again: the log the check proved
+is no longer the log the channel holds. Nothing is deleted in either case.
 
 > Without the Message Content intent the API returns empty content for every
 > message, so counts cannot be verified. `[p]count setchannel` checks the

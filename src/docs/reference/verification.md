@@ -12,6 +12,8 @@ tampering surface instead of persisting.
 
 Every new message is validated on arrival against the checkpoint; anything
 that breaks the sequence is deleted with a short notice naming the author.
+Bot messages and Discord system messages are ignored (never deleted); webhook
+messages never count and are deleted like any other break.
 Cleanup keeps running for every other violation, and auto-enforcement never
 deletes a count that stays recorded: a violating new message is never
 in the ledger, an edited tip is rolled out of it first, and every other
@@ -55,8 +57,8 @@ A deleted count below the newest accepted count is a permanent hole. The cog
 posts a notice with a **Confirm repair** button; an admin (checked on the
 click) confirms, and everything after the last intact count is deleted so the
 sequence resumes there. The notice is not pinned: while it is pending every
-other message is blocked, so the count is frozen at the hole until an admin
-resolves it.
+other user or webhook message is deleted, so the count is frozen at the hole
+until an admin resolves it.
 
 Deleting the newest count instead leaves no hole: the ledger below it is still
 provable, so Countegrity drops it and rolls the count back, letting the same
